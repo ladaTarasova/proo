@@ -1,0 +1,53 @@
+using UnityEngine;
+
+public class Rabbit : MonoBehaviour
+{
+    public int food = 0;  // Сколько раз покормили
+
+    public void Feed()
+    {
+        food++;
+        Debug.Log("🐰 Кролик покормлен! Раз: " + food);
+    }
+}
+
+
+using UnityEngine;
+using TMPro;
+
+public class RabbitFeeder : MonoBehaviour
+{
+    public int fedCount = 0;
+    public int totalRabbits = 3;
+    private bool allFed = false;
+
+    [Header("UI Elements")]
+    public TextMeshProUGUI statusText; // Ссылка на текст UI
+
+    public void Feed()
+    {
+        if (fedCount < totalRabbits)
+        {
+            fedCount++;
+            if (fedCount == totalRabbits) allFed = true;
+
+            Debug.Log($"Кролик накормлен! {fedCount}/{totalRabbits}");
+            UpdateUI(); // Обновляем UI
+        }
+        else
+        {
+            Debug.Log("Все кролики уже накормлены.");
+        }
+    }
+
+    void UpdateUI()
+    {
+        if (!statusText) return;
+
+        string msg = allFed
+            ? $"✓ Все накормлены! ({fedCount}/{totalRabbits})"
+            : $"✗ {fedCount}/{totalRabbits}";
+        statusText.text = msg;
+        statusText.color = allFed ? Color.green : Color.white;
+    }
+}
